@@ -3,8 +3,17 @@
 建议导入名为 `collections_skip`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-lower_bound(input, options) -> Result
-skip_diagnostic(error) -> Diagnostic
+put(t, key, value) -> i64
+get(t, key, out) -> bool
+contains(t, key) -> bool
+erase(t, key) -> i64
+lower_bound(t, key, out) -> i64
+min_pair(t, out) -> bool
+entries(t, out)
+len(t) -> i64
+is_empty(t) -> bool
+clear(t)
+skip_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

@@ -61,3 +61,22 @@ inline fn entries(t: List&, out: Pair[>..]&) {
     var id = t.nodes[0].next[0];
     while id >= 0 && id < t.nodes.len { out.push(t.nodes[id].item); id = t.nodes[id].next[0]; }
 }
+inline fn get(t: List&, key: i64, out: i64&) -> bool {
+    var p = Pair { .. };
+    if lower_bound(t, key, p) == 0 && p.key == key { out = p.value; return true; }
+    return false;
+}
+inline fn contains(t: List&, key: i64) -> bool {
+    var p = Pair { .. };
+    return lower_bound(t, key, p) == 0 && p.key == key;
+}
+inline fn min_pair(t: List&, out: Pair&) -> bool {
+    if t.nodes.len == 0 { return false; }
+    let id = t.nodes[0].next[0];
+    if id < 0 || id >= t.nodes.len { return false; }
+    out = t.nodes[id].item;
+    return true;
+}
+inline fn len(t: List&) -> i64 { return t.size; }
+inline fn is_empty(t: List&) -> bool { return t.size == 0; }
+inline fn clear(t: List&) { t.size = 0; t.free = -1; t.nodes = []; }
